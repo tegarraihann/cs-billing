@@ -17,6 +17,17 @@
                             </svg>
                             Back
                         </Link>
+                        <Link
+                            v-if="canEditInvoice"
+                            :href="editInvoiceUrl"
+                            class="inline-flex items-center px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors"
+                        >
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L12 15l-4 1 1-4 8.586-8.586z" />
+                            </svg>
+                            Edit Invoice
+                        </Link>
                         <button @click="showMarkSentModal = true"
                             class="inline-flex itemss-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                             v-if="invoice.status === 'draft'">
@@ -1213,6 +1224,11 @@ const backQuery = computed(() => {
 });
 
 const backToIndexUrl = computed(() => route('admin-keuangan.invoices.index', backQuery.value));
+const editInvoiceUrl = computed(() => route('admin-keuangan.invoices.edit', {
+    invoice: props.invoice.id,
+    ...backQuery.value,
+}));
+const canEditInvoice = computed(() => !['paid', 'cancelled'].includes(props.invoice?.status));
 
 const formatDate = (dateString) => {
     if (!dateString) return '-';
