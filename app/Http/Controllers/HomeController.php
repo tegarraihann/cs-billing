@@ -110,7 +110,7 @@ class HomeController extends Controller
             ]);
 
             // Send email to company
-            Mail::to('tegarraihanakmali@gmail.com')->send(new ContactFormMail($validated));
+            Mail::to('eshakawijayalogistics@ewilog.com')->send(new ContactFormMail($validated));
 
             // Return JSON response for API
             if ($request->expectsJson()) {
